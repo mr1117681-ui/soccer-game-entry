@@ -1,0 +1,131 @@
+/* Neon Tide Cup — night-match styling. All art is drawn on the canvas;
+   this file only styles the page shell, scoreboard and HUD. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #050914;
+  color: #e8f4ff;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+
+#stage {
+  width: 980px;
+  max-width: 98vw;
+  margin: 0 auto;
+  padding: 10px;
+}
+
+#scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #0d1b33, #081226);
+  border: 2px solid #1de9ff;
+  border-radius: 10px;
+  padding: 8px 18px;
+  box-shadow: 0 0 18px rgba(29, 233, 255, 0.35);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.team-name { font-size: 18px; }
+
+.goals {
+  font-size: 34px;
+  min-width: 40px;
+  text-align: center;
+  background: #050914;
+  border-radius: 6px;
+  padding: 0 6px;
+}
+
+.kit-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+}
+
+.home-dot { background: #19e3ff; }
+.away-dot { background: #ff6b4a; }
+
+#clock-box { text-align: center; }
+
+#clock {
+  font-size: 30px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+#half-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #9fd8ff;
+}
+
+#tide-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.tide-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #19e3ff;
+  font-weight: bold;
+}
+
+#tide-bar {
+  flex: 1;
+  height: 12px;
+  background: #0a2036;
+  border: 1px solid #19e3ff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#tide-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #19e3ff, #7df9ff, #ffe95e);
+  transition: width 0.25s;
+}
+
+#tide-hint { font-size: 12px; color: #9fd8ff; }
+
+#game {
+  display: block;
+  width: 100%;
+  border: 2px solid #1de9ff;
+  border-radius: 10px;
+  background: #0a7a3d;
+  cursor: crosshair;
+}
+
+#banner {
+  position: relative;
+  margin-top: -360px;
+  margin-bottom: 300px;
+  text-align: center;
+  font-size: 44px;
+  font-weight: bold;
+  color: #ffe95e;
+  text-shadow: 0 0 22px rgba(255, 233, 94, 0.9), 0 2px 0 #000;
+  pointer-events: none;
+}
+
+#banner.hidden { display: none; }
+
+#controls { text-align: center; font-size: 13px; color: #bfe6ff; }
+#controls p { margin: 6px 0; }
+#stamina-value { color: #7dff9e; font-weight: bold; }

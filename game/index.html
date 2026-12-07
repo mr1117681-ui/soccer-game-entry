@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Tide Cup — a night soccer game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <header id="scoreboard">
+    <div class="team home">
+      <span class="kit-dot home-dot"></span>
+      <span class="team-name">NEON TIDE</span>
+      <span class="goals" id="score-home">0</span>
+    </div>
+    <div id="clock-box">
+      <div id="clock">00:00</div>
+      <div id="half-label">1ST HALF</div>
+    </div>
+    <div class="team away">
+      <span class="goals" id="score-away">0</span>
+      <span class="team-name">CORAL SURGE</span>
+      <span class="kit-dot away-dot"></span>
+    </div>
+  </header>
+
+  <div id="tide-row">
+    <span class="tide-label">TIDE METER</span>
+    <div id="tide-bar"><div id="tide-fill"></div></div>
+    <span id="tide-hint">Pass to fill it — full meter makes your next shot a TIDE SHOT</span>
+  </div>
+
+  <canvas id="game" width="960" height="600"></canvas>
+
+  <div id="banner" class="hidden"></div>
+
+  <footer id="controls">
+    <p><strong>Move</strong> WASD / arrows &nbsp;·&nbsp; <strong>Pass</strong> X or click the pitch &nbsp;·&nbsp; <strong>Shoot</strong> Space or Shift+click &nbsp;·&nbsp; <strong>Sprint</strong> hold Shift (uses stamina) &nbsp;·&nbsp; <strong>Switch player</strong> Tab &nbsp;·&nbsp; <strong>Restart match</strong> R</p>
+    <p id="stamina-line">Stamina: <span id="stamina-value">100</span>% — sprinting drains it; walking recovers it.</p>
+  </footer>
+</div>
+
+<script src="audio.js"></script>
+<script src="pitch.js"></script>
+<script src="teams.js"></script>
+<script src="physics.js"></script>
+<script src="ai.js"></script>
+<script src="match.js"></script>
+<script src="input.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
