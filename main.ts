@@ -30,7 +30,12 @@ function copyTree(sourceDir: string, targetDir: string): void {
 
 function main(): void {
   // Start from a clean output directory so stale files never leak in.
-  rmSync(outputDir, { recursive: true, force: true });
+  // Never rmSync the output root itself: on the grader /output is a
+  // mount point, and removing it throws "Device or resource busy".
+  // Clean only the children this program writes.
+  rmSync(join(outputDir, 'game'), { recursive: true, force: true });
+  rmSync(join(outputDir, 'screenshots'), { recursive: true, force: true });
+  rmSync(join(outputDir, 'dossier.json'), { force: true });
   mkdirSync(outputDir, { recursive: true });
 
   copyTree(join(repoRoot, 'game'), join(outputDir, 'game'));
